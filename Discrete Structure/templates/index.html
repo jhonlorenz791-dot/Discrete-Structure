@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Access & Data Management System</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --success-bg: #dcfce7;
+            --success-text: #15803d;
+            --danger-bg: #fee2e2;
+            --danger-text: #b91c1c;
+            --border-color: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Card Layouts */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 12px;
+        }
+        .card-header i {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+        }
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Form Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+        select, input {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s ease;
+            background-color: #fff;
+        }
+        select:focus, input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        
+        .btn-submit {
+            grid-column: 1 / -1;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Alert Results */
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .alert-success {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid #bbf7d0;
+        }
+        .alert-danger {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+            border: 1px solid #fecaca;
+        }
+
+        /* Proof Output Box */
+        .proof-box {
+            background-color: #f1f5f9;
+            border-left: 4px solid var(--primary-color);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            color: #334155;
+        }
+
+        /* Modern Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Status Badges */
+        .badge-1 {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .badge-0 {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .badge-level {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HEADER -->
+        <header>
+            <h1>Logic-Based Access & Data Management System</h1>
+            <p>Discrete Structures Midterm Demonstration Prototype</p>
+        </header>
+
+        <!-- FEATURE 1 & 4: PORTAL FORM -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>Access Verification Portal</h2>
+            </div>
+
+            <form method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="user_id">Select User</label>
+                        <select name="user_id" id="user_id" required>
+                            {% for user in system.user_list %}
+                                <option value="{{ user }}">
+                                    {{ user }} {% if user in system.restricted_users %}(Restricted){% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room_id">Select Room / Facility</label>
+                        <select name="room_id" id="room_id" required>
+                            {% for room in system.room_list %}
+                                <option value="{{ room }}">{{ room }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passkey">Security Passkey (Divisible by 7)</label>
+                        <input type="number" name="passkey" id="passkey" placeholder="e.g. 7, 14, 21" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fa-solid fa-key"></i> Evaluate Access Logic
+                    </button>
+                </div>
+            </form>
+
+            <!-- EVALUATION RESULTS -->
+            {% if access_result %}
+                {% if access_result.granted %}
+                    <div class="alert alert-success">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>ACCESS GRANTED: {{ access_result.user }} authorized for {{ access_result.room }}</span>
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        <span>ACCESS DENIED: {{ access_result.user }} cannot access {{ access_result.room }}</span>
+                    </div>
+                {% endif %}
+
+                <div class="proof-box">
+                    <strong><i class="fa-solid fa-terminal"></i> System Logic Proof:</strong><br>
+                    {{ proof_result }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- FEATURE 5: MATRIX -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-table-cells"></i>
+                <h2>Access Permission Adjacency Matrix (Feature 5)</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User \ Room</th>
+                            {% for room in system.room_list %}
+                                <th>{{ room }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row_idx in range(system.user_list|length) %}
+                            <tr>
+                                <td><strong>{{ system.user_list[row_idx] }}</strong></td>
+                                {% for col_idx in range(system.room_list|length) %}
+                                    {% set bit = system.access_matrix[row_idx][col_idx] %}
+                                    <td>
+                                        <span class="badge-{{ bit }}">{{ bit }}</span>
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FEATURE 6: NUMBER THEORY ACCESS LEVELS -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-calculator"></i>
+                <h2>Calculated Access Levels via Number Theory (Feature 6)</h2>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Bitmask Permutation</th>
+                            <th>Calculated GCD Score (Bitmask vs Constant 31)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user, level in system.user_access_levels.items() %}
+                            <tr>
+                                <td><strong>{{ user }}</strong></td>
+                                <td><code>Bitmask Map</code></td>
+                                <td><span class="badge-level">Level {{ level }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
